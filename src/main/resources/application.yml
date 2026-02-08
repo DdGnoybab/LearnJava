@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: coder-test-backend
+  datasource:
+    url: jdbc:mysql://xx.xx.xx.xx:3306/dynamic
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.jdbc.Driver
+
+# MyBatis-Plus Configuration
+mybatis-plus:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.bbb.codertestbackend.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted
+
+# Server Configuration
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+# SpringDoc & Knife4j Configuration
+springdoc:
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.bbb.codertestbackend.controller
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
